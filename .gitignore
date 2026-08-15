@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+.cache/
+coverage/
+dist/
+out/
+tmp/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+local-data/
+generated-reports/
+downloads/

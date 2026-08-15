@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>TER 泰瑞達｜標的透視</title>
+  <meta name="description" content="TER 泰瑞達基本面、技術位階與分析師預期的詳盡文字版及一頁圖示版。" />
+  <link rel="stylesheet" href="./styles.css?v=20260815-cache" />
+</head>
+<body data-ticker="TER">
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3M10 10h4v4h-4z"/></symbol>
+    <symbol id="icon-platform" viewBox="0 0 24 24"><path d="m12 3 8 4-8 4-8-4 8-4Zm-8 8 8 4 8-4M4 15l8 4 8-4"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-5 3 2-14"/></symbol>
+    <symbol id="icon-factory" viewBox="0 0 24 24"><path d="M3 21V7h5v5l5-3v3l5-3v12H3Zm4-4h2m3 0h2m3 0h2M5 7V3h3v4"/></symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M17.5 19H7a5 5 0 0 1-.8-9.94A6.5 6.5 0 0 1 18.7 11 4 4 0 0 1 17.5 19Z"/><path d="M8 15h8"/></symbol>
+    <symbol id="icon-cashflow" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><path d="M9 8.5v7m2-5.5c-.5-1-4-.9-4 .6 0 2 4 1 4 3 0 1.5-3.5 1.6-4 .4m8-7h5v5m0-5-6 6"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.5-3.1 7.4-8 9-4.9-1.6-8-4.5-8-9V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+    <symbol id="icon-inventory" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Zm0 0v10l8 4 8-4V7M12 11v10"/></symbol>
+    <symbol id="icon-network-risk" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="m8 8.5 2.7 6m5.3-6-2.7 6M8.5 7h7"/><path d="M19.5 15.5v4m0 2v.1"/></symbol>
+  </svg>
+  <a class="skip-link" href="#report">跳至研究報告</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="標的透視首頁"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 23V10m0 13h20M10 19l4-5 4 3 7-9"/><circle cx="25" cy="8" r="2"/></svg></span><span><strong>標的透視</strong><small>EQUITY BRIEF</small></span></a>
+    <div class="topbar-note"><span class="status-dot"></span>本機研究工具 · 未連接 Alpha Dashboard</div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy"><p class="eyebrow">CLIENT-READY RESEARCH</p><h1 id="page-title">一個代號，整理成客戶看得懂的研究簡報</h1><p>先判斷公司品質，再用一致格式說清楚基本面、技術位階與市場預期。目前可切換 NVDA 與 TER 兩份完整範例。</p></div>
+      <form class="ticker-form" id="ticker-form" novalidate>
+        <label for="ticker">輸入美股代號</label>
+        <div class="ticker-input-row"><span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></span><input id="ticker" name="ticker" value="TER" maxlength="10" autocomplete="off" spellcheck="false" aria-describedby="ticker-help" /><button type="submit">產出報告</button></div>
+        <p id="ticker-help">目前已完成：NVDA、TER。輸入代號即可切換完整報告。</p><p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <section class="recent-cache" aria-labelledby="recent-cache-heading">
+          <div class="recent-cache-heading">
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span><strong id="recent-cache-heading">最近查詢</strong><small id="cache-storage-status">保存在這台裝置</small></span></div>
+            <span class="cache-capacity" id="recent-cache-count" aria-label="已使用暫存位置">0 / 5</span>
+            <button class="cache-clear" id="clear-cache" type="button" hidden>清除全部</button>
+          </div>
+          <div class="recent-cache-list" id="recent-cache-list" aria-live="polite"></div>
+        </section>
+      </form>
+    </section>
+
+    <section class="report-shell" id="report" aria-labelledby="report-title">
+      <div class="report-toolbar">
+        <div class="view-tabs" role="tablist" aria-label="報告版本">
+          <button id="tab-text" type="button" role="tab" aria-selected="true" aria-controls="panel-text" data-view="text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></svg>詳盡文字版</button>
+          <button id="tab-visual" type="button" role="tab" aria-selected="false" aria-controls="panel-visual" data-view="visual" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>一頁圖示版</button>
+        </div>
+        <div class="toolbar-actions"><button class="secondary-action" id="copy-report" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v12H8zM5 16H4V4h11v1"/></svg><span>複製文字</span></button><button class="primary-action" id="export-png" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg><span>下載圖示 PNG</span></button></div>
+      </div>
+
+      <article class="text-report" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+        <header class="report-cover">
+          <div><p class="report-kicker">US EQUITY RESEARCH · VERIFIED SAMPLE</p><div class="company-line"><span class="ticker-badge">TER</span><span>NASDAQ</span><span>資訊科技 · 半導體測試設備</span></div><h2 id="report-title">泰瑞達 Teradyne, Inc.</h2><p class="report-summary">半導體自動測試設備龍頭之一，AI 運算與 HBM／記憶體測試需求推動營收快速放大。基本面強勁，但股價已反映高成長期待，機器人事業仍待改善。</p></div>
+          <div class="quality-score" style="--score:82%" aria-label="公司品質 82 分，良好"><span>公司品質</span><strong>82</strong><small>良好</small></div>
+        </header>
+        <div class="asof-banner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0"/></svg><p><strong>日期分開標示，避免時間錯置</strong>行情／技術：2026/08/14 · 財報：2026 Q2（截至 2026/06/28）· 分析師共識：2026/07/29–07/30 公開彙整</p></div>
+        <div class="score-method" aria-label="公司品質評分構成"><span><b>獲利能力</b> 22 / 25</span><span><b>成長趨勢</b> 25 / 25</span><span><b>財務健康</b> 17 / 20</span><span><b>護城河</b> 15 / 20</span><span><b>估值合理性</b> 3 / 10</span><em>合計 82 / 100 · 本工具研究摘要分數，不是外部評等或買賣建議</em></div>
+
+        <section class="snapshot-section" aria-labelledby="snapshot-heading">
+          <div class="section-heading"><div><span>01</span><h3 id="snapshot-heading">公司與市場快照</h3></div><p>USD · 2026/08/14 收盤</p></div>
+          <div class="price-strip"><div class="main-price"><small>收盤價</small><strong>$418.82</strong><span class="positive">+2.02%</span></div><div><small>市值</small><strong>約 $65.5B</strong></div><div><small>EPS · TTM</small><strong>$7.29</strong></div><div><small>P/E · TTM</small><strong>57.45×</strong></div><div><small>P/B</small><strong>約 19.1×</strong></div><div><small>P/S · TTM</small><strong>約 14.7×</strong></div></div>
+          <div class="detail-grid"><div><small>FY2027 預估 P/E</small><strong>約 42.6×</strong><em>以公開共識 EPS $9.84 推算</em></div><div><small>估算平均月成交量</small><strong>約 8,840 萬股</strong><em>近 63 日均量 × 21 交易日</em></div><div><small>52 週區間</small><strong>$106.30 — $487.91</strong><em>現價位於區間約 82%</em></div><div><small>流動性判讀</small><strong>充足</strong><em>近 63 日均量約 421 萬股</em></div></div>
+        </section>
+
+        <section class="index-section" aria-labelledby="index-heading">
+          <div class="section-heading"><div><span>02</span><h3 id="index-heading">主要指數成分</h3></div><p>包含大型股與半導體專業指數</p></div>
+          <div class="index-list" aria-label="主要指數納入狀態">
+            <div class="index-item excluded"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg><span><strong>DJIA</strong> 道瓊工業平均 <em>未納入</em></span></div>
+            <div class="index-item included"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>S&amp;P 500</strong> 標普 500</span></div>
+            <div class="index-item included"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>NASDAQ</strong> 綜合指數</span></div>
+            <div class="index-item included"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>NDX</strong> Nasdaq-100</span></div>
+            <div class="index-item included"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>SOX</strong> 費城半導體</span></div>
+            <div class="index-item included"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>RUI</strong> Russell 1000</span></div>
+            <div class="index-item excluded"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg><span><strong>RUT</strong> Russell 2000 <em>未納入</em></span></div>
+            <div class="index-item excluded"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg><span><strong>S&amp;P 400／600</strong> 中小型股 <em>未納入</em></span></div>
+          </div><p class="method-note">TER 於 2026/06/22 納入 Nasdaq-100；費城半導體指數成分則以 Nasdaq SOX 官方成分資料核對。</p>
+        </section>
+
+        <section class="fundamental-section" aria-labelledby="fundamental-heading">
+          <div class="section-heading"><div><span>03</span><h3 id="fundamental-heading">基本面分析</h3></div><p>Teradyne 官方公告與 SEC 文件</p></div>
+          <div class="fundamental-lead"><div><small>基本面趨勢</small><strong>AI 測試需求強勁</strong><p>高效能運算、AI 加速器與 HBM／記憶體測試帶動半導體測試業務跳升；機器人業務仍在調整期。</p></div><div class="revenue-mix" aria-label="第二季半導體測試營收占比 84.4%"><span style="--share:84.4%"></span><div><strong>84.4%</strong><small>半導體測試營收占比</small></div></div></div>
+          <div class="financial-grid"><div><small>Q2 2026 營收</small><strong>$1.329B</strong><span class="positive">年增 104%</span></div><div><small>半導體測試營收</small><strong>$1.122B</strong><span class="positive">占 84.4%</span></div><div><small>GAAP 毛利率</small><strong>59.8%</strong><span>高毛利設備組合</span></div><div><small>GAAP 營業利益率</small><strong>32.9%</strong><span class="positive">規模效益放大</span></div><div><small>GAAP 稀釋 EPS</small><strong>$2.38</strong><span class="positive">去年同期 $0.49</span></div><div><small>自由現金流</small><strong>約 $378M</strong><span>營運現金流扣除 CapEx</span></div></div>
+
+          <div class="research-block"><div class="subsection-title"><span>公司沿革與轉型</span><p>從電晶體測試設備，擴張到多元自動化測試與協作機器人</p></div><div class="company-timeline" aria-label="Teradyne 公司沿革"><div><time>1960</time><strong>創立</strong><p>由 Alex d'Arbeloff 與 Nick DeWolf 創立。</p></div><div><time>2008</time><strong>Nextest</strong><p>擴大快閃記憶體測試能力。</p></div><div><time>2011</time><strong>LitePoint</strong><p>切入無線裝置與連線測試。</p></div><div><time>2015–18</time><strong>機器人</strong><p>納入 Universal Robots 與 MiR。</p></div><div><time>今日</time><strong>AI 測試</strong><p>受惠運算晶片、HBM 與資料中心建置。</p></div></div></div>
+
+          <div class="research-block"><div class="subsection-title"><span>營運與獲利模式</span><p>設備銷售、量產擴充、服務與軟體共同構成收入</p></div>
+            <div class="business-model-grid">
+              <article><span class="feature-icon"><svg viewBox="0 0 24 24"><use href="#icon-chip"/></svg></span><div><strong>半導體測試</strong><p>向晶片設計商、IDM、晶圓廠及封測廠提供 SoC、記憶體／HBM 與系統級測試平台，是規模與獲利核心。</p></div></article>
+              <article><span class="feature-icon"><svg viewBox="0 0 24 24"><use href="#icon-platform"/></svg></span><div><strong>產品測試</strong><p>涵蓋國防航太、電路板、無線與矽光子等終端；收入相對分散，可降低單一半導體週期的影響。</p></div></article>
+              <article><span class="feature-icon"><svg viewBox="0 0 24 24"><use href="#icon-code"/></svg></span><div><strong>機器人自動化</strong><p>Universal Robots 協作機器人與 MiR 自主移動機器人，透過硬體、周邊生態與服務切入製造及物流。</p></div></article>
+            </div>
+            <div class="profit-mix-card"><div class="profit-mix-heading"><div><span>營收與獲利結構拆解</span><strong>Q2 2026 營收占比＋FY2025 分部稅前利益</strong></div><em>單位：百萬美元</em></div><p class="table-swipe-hint">左右滑動查看完整獲利表 →</p>
+              <div class="profit-mix-table" role="table" aria-label="Teradyne 分部營收與稅前利益">
+                <div class="profit-table-head" role="row"><span>營運部門</span><span>主要產品與收入來源</span><span>Q2 營收／占比</span><span>FY25 稅前利益／占比</span><span>獲利角色</span></div>
+                <div role="row"><strong>Semiconductor Test<small>核心獲利引擎</small></strong><p>SoC、AI 運算、記憶體／HBM 與系統級測試</p><div role="cell"><b>$1,122M</b><i style="--bar:84.4%"></i><small>84.4%</small></div><div role="cell"><b>$700.7M</b><i class="profit-bar" style="--bar:100%"></i><small>105.8%</small></div><em>主要獲利</em></div>
+                <div role="row"><strong>Product Test<small>穩定補充</small></strong><p>國防航太、電路板、無線與矽光子測試</p><div role="cell"><b>$107M</b><i style="--bar:8.1%"></i><small>8.1%</small></div><div role="cell"><b>$60.7M</b><i class="profit-bar" style="--bar:9.2%"></i><small>9.2%</small></div><em>正向獲利</em></div>
+                <div role="row"><strong>Robotics<small>轉型待驗證</small></strong><p>Universal Robots 協作機器人、MiR 移動機器人</p><div role="cell"><b>$100M</b><i style="--bar:7.5%"></i><small>7.5%</small></div><div role="cell"><b>-$99.4M</b><small>-15.0%</small></div><em class="negative">仍為虧損</em></div>
+              </div>
+              <div class="profit-mix-reading"><span>判讀</span><p>半導體測試不只占 Q2 營收 84.4%，也貢獻超過全部可報導分部的淨稅前利益；機器人虧損抵銷部分測試事業成果，是 SOTP 不能忽略的折價項。</p></div><p class="compact-data-note"><strong>備註：</strong>季度公告未揭露各分部稅前利益，因此獲利占比採最近完整 FY2025 法定分部資料；不同期間並列是為辨識結構，不代表 Q2 當季獲利占比。</p>
+            </div>
+          </div>
+
+          <div class="research-block"><div class="subsection-title"><span>產業鏈位置與競爭</span><p>測試設備位於晶片設計完成後、量產良率與品質驗證的關鍵節點</p></div><div class="value-chain"><div><span class="chain-icon"><svg viewBox="0 0 24 24"><use href="#icon-factory"/></svg></span><span>上游</span><strong>精密電子、儀器零組件與委外製造</strong><p>供應品質與交期影響設備出貨。</p></div><b>→</b><div class="value-core"><span class="chain-icon"><svg viewBox="0 0 24 24"><use href="#icon-chip"/></svg></span><span>TER</span><strong>測試平台＋儀器＋介面＋軟體</strong><p>客戶量產擴充帶動系統與服務需求。</p></div><b>→</b><div><span class="chain-icon"><svg viewBox="0 0 24 24"><use href="#icon-cloud"/></svg></span><span>下游</span><strong>IDM、晶圓廠、封測與系統製造商</strong><p>AI、手機、車用與工業晶片皆需測試。</p></div></div><div class="market-position-note"><strong>市場位置：全球自動測試設備主要供應商</strong><p>半導體測試主要與 Advantest、Cohu、SPEA 等競爭；優勢來自測試平台安裝基礎、客戶驗證、量產資料與應用工程能力。</p><span>觀察焦點：AI 運算／記憶體測試成長能否抵銷一般晶片週期與機器人虧損。</span></div></div>
+
+          <div class="research-block"><div class="subsection-title"><span>財務健康度解讀</span><p>現金流強、短債壓力低，但應收帳款增速值得追蹤</p></div><div class="deep-analysis-grid">
+            <article><span class="signal good"><svg viewBox="0 0 24 24"><use href="#icon-cashflow"/></svg></span><div><strong>獲利品質與現金流</strong><p>Q2 GAAP 營業利益率 32.9%，營運現金流 $469.1M；扣除 $90.7M 資本支出後，自由現金流約 $378.4M，現金轉換良好。</p></div></article>
+            <article><span class="signal good"><svg viewBox="0 0 24 24"><use href="#icon-shield"/></svg></span><div><strong>資產負債表</strong><p>現金與有價證券約 $517.1M，2026/06/28 沒有短期借款。短期償債壓力低，但仍需合併評估租賃與長期義務。</p></div></article>
+            <article><span class="signal watch"><svg viewBox="0 0 24 24"><use href="#icon-inventory"/></svg></span><div><strong>庫存與應收帳款</strong><p>庫存較 2025 年底增約 6.3% 至 $403.3M；應收帳款增約 41% 至 $1.11B。後者多與營收跳升有關，仍須觀察收款天數。</p></div></article>
+            <article><span class="signal watch"><svg viewBox="0 0 24 24"><use href="#icon-network-risk"/></svg></span><div><strong>週期與集中風險</strong><p>AI 客戶專案與少數高階平台可能造成季度出貨集中；出口限制、關稅、客戶 CapEx 變動及委外供應也會放大波動。</p></div></article>
+          </div></div>
+
+          <div class="analysis-columns expanded-analysis"><div><h4>未來 1–2 年核心催化劑</h4><ul><li><strong>AI／HPC：</strong>高階運算晶片測試時間與複雜度上升，提升設備內容價值。</li><li><strong>HBM／記憶體：</strong>AI 伺服器推動 HBM 與 DRAM 測試需求。</li><li><strong>產能投資：</strong>公司擴充晶圓測試相關能力，支援 2027 年後需求。</li><li><strong>機器人修復：</strong>若營收恢復且費用改善，虧損收斂可帶來額外槓桿。</li></ul><h4>護城河如何運作</h4><p>量產測試平台一旦通過客戶產品驗證，切換會牽涉程式、介面、良率資料與產線重新認證。Teradyne 的平台廣度、應用工程與安裝基礎形成黏著，但 Advantest 在高階市場的競爭同樣強。</p></div><div><h4>主要風險</h4><ul><li><strong>半導體週期：</strong>ATE 訂單受客戶產品節點及資本支出影響。</li><li><strong>AI 集中：</strong>高速成長若集中少數客戶／專案，基期與波動都會放大。</li><li><strong>Robotics：</strong>FY2025 仍為稅前虧損，復甦速度需要驗證。</li><li><strong>估值：</strong>現價高於部分公開平均目標價，容錯空間下降。</li></ul><h4>競爭對照</h4><p>Advantest 是高階 SoC／記憶體測試主要對手；Cohu、SPEA 等在特定測試與處理領域競爭。評估重點應放在平台得標、測試內容價值與客戶量產節奏，而非只看整體晶片出貨。</p></div></div>
+          <div class="guidance-callout"><span>管理階層 Q3 2026 指引</span><strong>營收 $1.20B–$1.30B</strong><p>GAAP EPS $1.79–$2.09；非 GAAP EPS $1.85–$2.15。管理層仍看好 AI 相關需求，但季度比較會受產品組合與出貨時點影響。</p></div>
+          <div class="valuation-framework"><div><span>估值判讀</span><strong>TTM P/E 約 57.5×</strong><p>公司正處於獲利加速期，但現價已反映相當比例的 AI 測試成長。接下來需靠訂單、毛利與 2027 年獲利上修消化倍數。</p></div><div><span>SOTP 分部基礎</span><strong>核心測試溢價＋產品測試穩定值－機器人虧損折價</strong><p>Semiconductor Test 應以高成長測試設備倍數評估；Product Test 以較成熟設備倍數；Robotics 在恢復正向獲利前，不宜直接套高成長營收倍數。</p></div></div>
+        </section>
+
+        <section class="technical-section" aria-labelledby="technical-heading">
+          <div class="section-heading"><div><span>04</span><h3 id="technical-heading">技術線型位階</h3></div><p>2026/08/14 · 同日收盤資料重算</p></div>
+          <div class="technical-view-tabs" role="tablist" aria-label="技術線型呈現方式"><button id="tech-tab-dashboard" type="button" role="tab" aria-selected="true" aria-controls="tech-dashboard" data-tech-view="dashboard"><span>A</span>儀表摘要<small>最快看懂</small></button><button id="tech-tab-map" type="button" role="tab" aria-selected="false" aria-controls="tech-map" data-tech-view="map" tabindex="-1"><span>B</span>價格座標<small>看支撐壓力</small></button><button id="tech-tab-matrix" type="button" role="tab" aria-selected="false" aria-controls="tech-matrix" data-tech-view="matrix" tabindex="-1"><span>C</span>訊號矩陣<small>正式輸出採用</small></button></div>
+          <div id="tech-dashboard" class="technical-view" role="tabpanel" aria-labelledby="tech-tab-dashboard"><div class="technical-layout"><div class="ma-ladder"><div class="price-marker"><span>收盤價</span><strong>$418.82</strong></div><div class="ma-row"><span>MA 20</span><div><i style="--level:85%"></i></div><strong>$370.43</strong><em class="positive">價上</em></div><div class="ma-row"><span>MA 50</span><div><i style="--level:89%"></i></div><strong>$383.44</strong><em class="positive">價上</em></div><div class="ma-row"><span>MA 100</span><div><i style="--level:83%"></i></div><strong>$368.79</strong><em class="positive">價上</em></div><div class="ma-row"><span>MA 200</span><div><i style="--level:48%"></i></div><strong>$301.83</strong><em class="positive">價上</em></div></div><div class="indicator-cards"><div class="rsi-card"><div><small>RSI (14)</small><strong>60.35</strong><span>偏強、未超買</span></div><div class="rsi-track"><i style="left:60.35%"></i></div><footer><span>超賣 30</span><span>超買 70</span></footer></div><div class="bollinger-card"><small>布林通道 (20,2)</small><strong>$315.58 — $425.29</strong><div class="band-track"><i style="left:94.1%"></i></div><p>價格接近上軌，趨勢強，但追價風險提高。</p></div></div></div><p class="technical-interpretation"><strong>一句話：</strong>四條主要均線全部站上，屬中長期多頭；RSI 尚未超買，但布林位置已到上緣附近，短線較容易出現震盪或回測。</p></div>
+          <div id="tech-map" class="technical-view" role="tabpanel" aria-labelledby="tech-tab-map" hidden><div class="price-map" aria-label="300 到 430 美元技術價格座標"><div class="price-axis"><span>$300</span><span>$325</span><span>$350</span><span>$375</span><span>$400</span><span>$430</span></div><div class="price-line"><i class="map-point support" style="--x:1.4%"><b>MA200</b><em>$301.83</em></i><i class="map-point low" style="--x:12%"><b>布林下軌</b><em>$315.58</em></i><i class="map-point support" style="--x:52.9%"><b>MA100</b><em>$368.79</em></i><i class="map-point support" style="--x:54.2%"><b>MA20</b><em>$370.43</em></i><i class="map-point support" style="--x:64.2%"><b>MA50</b><em>$383.44</em></i><i class="map-point current" style="--x:91.4%"><b>收盤價</b><em>$418.82</em></i><i class="map-point high" style="--x:96.4%"><b>布林上軌</b><em>$425.29</em></i></div><div class="map-zones"><span>長線成本區</span><span>均線支撐帶</span><span>強勢／偏熱區</span></div></div><div class="map-reading"><div><strong>最近均線支撐</strong><span>MA50 · $383.44</span></div><div><strong>波段支撐</strong><span>MA20／100 · 約 $369–370</span></div><div><strong>短線壓力</strong><span>布林上軌 · $425.29</span></div></div><p class="technical-interpretation"><strong>一句話：</strong>現價與均線支撐有明顯距離，顯示趨勢強，但也代表回檔時可能有較大的價格空間。</p></div>
+          <div id="tech-matrix" class="technical-view" role="tabpanel" aria-labelledby="tech-tab-matrix" hidden><div class="signal-matrix" role="table" aria-label="TER 技術訊號矩陣"><div class="matrix-head" role="row"><span>觀察面向</span><span>數值關係</span><span>訊號</span><span>解讀</span></div><div role="row"><strong>短線趨勢</strong><span>價 &gt; MA20、MA50</span><em class="matrix-good">偏多</em><p>短中期成本線均向下提供支撐。</p></div><div role="row"><strong>中期趨勢</strong><span>價 &gt; MA100</span><em class="matrix-good">偏多</em><p>中期多頭結構延續。</p></div><div role="row"><strong>長期趨勢</strong><span>價 &gt; MA200</span><em class="matrix-good">偏多</em><p>較 MA200 高約 38.8%，趨勢強、乖離亦大。</p></div><div role="row"><strong>動能</strong><span>RSI 60.35</span><em class="matrix-neutral">偏強</em><p>高於中性區，但尚未達 70 超買門檻。</p></div><div role="row"><strong>波動位置</strong><span>布林位置 94.1%</span><em class="matrix-watch">留意</em><p>接近上軌，追價風險較均線位置高。</p></div></div><p class="technical-interpretation"><strong>一句話：</strong>正式輸出判讀為「中長期多頭、短線偏熱」；不是反轉訊號，但風險報酬已不如均線附近。</p></div>
+          <p class="confidence-note"><strong>計算口徑：</strong>以 2025/02/25–2026/08/14 共 370 個交易日收盤價，重算 SMA、Wilder RSI(14) 與 20 日 ±2 標準差布林通道；操作畫面保留 A／B／C，複製與圖示固定採 C。</p>
+        </section>
+
+        <section class="analyst-section" aria-labelledby="analyst-heading">
+          <div class="section-heading"><div><span>05</span><h3 id="analyst-heading">分析師預期</h3></div><p>公開資料更新日約 2026/07/29–07/30</p></div>
+          <div class="consensus-layout"><div class="rating-distribution"><div class="consensus-title"><span>評等共識</span><strong>Moderate Buy</strong><small>16 位分析師</small></div><div class="rating-bar" aria-label="買進 12，持有 4，賣出 0"><span style="width:75%"></span><i style="width:25%"></i></div><div class="rating-labels"><span><b>12</b> 買進</span><span><b>4</b> 持有</span><span><b>0</b> 賣出</span></div></div><div class="target-range"><small>12 個月目標價區間</small><div class="target-track"><i class="target-low" style="left:0%"></i><i class="target-average" style="left:58.4%"></i><i class="target-current" style="left:64.2%"></i><i class="target-high" style="left:100%"></i></div><div class="target-labels"><span>低 $175</span><span>平均 $394.53</span><span>高 $550</span></div><p>以 8/14 收盤 $418.82 計，公開平均目標價低約 5.8%；共識偏多，但股價已跑在部分研究目標前方。</p></div></div>
+          <div class="estimate-grid"><div><small>FY2026 EPS 共識</small><strong>$7.29</strong><span>年增約 84%</span></div><div><small>FY2026 營收共識</small><strong>$4.50B</strong><span>年增約 41%</span></div><div><small>FY2027 EPS 共識</small><strong>$9.84</strong><span>年增約 35%</span></div><div><small>FY2027 營收共識</small><strong>$5.55B</strong><span>年增約 23%</span></div></div>
+          <div class="institution-table" role="table" aria-label="近期機構目標價"><div role="row" class="table-head"><span>機構</span><span>動作</span><span>目標價</span><span>日期</span></div><div role="row"><strong>UBS</strong><span>維持 Buy</span><span><del>$440</del> <b>$500</b> <em class="positive">+13.6%</em></span><time>2026/07/20</time></div><div role="row"><strong>Morgan Stanley</strong><span>維持 Equal-weight</span><span><del>$387</del> <b>$397</b> <em class="positive">+2.6%</em></span><time>2026/07/30</time></div><div role="row"><strong>Goldman Sachs</strong><span>重申 Buy</span><span><b>$465</b></span><time>2026/07/28</time></div><div role="row"><strong>Cantor Fitzgerald</strong><span>重申 Overweight</span><span><b>$550</b></span><time>2026/07/29</time></div></div><p class="compact-data-note"><strong>備註：</strong>不同資料商的分析師樣本與更新時點不同；目標價移動只在公開來源同時揭露新舊值時顯示。</p>
+        </section>
+
+        <section class="verdict-section" aria-labelledby="verdict-heading"><div class="section-heading"><div><span>06</span><h3 id="verdict-heading">給客戶的一頁結論</h3></div><p>研究摘要，不是買賣指令</p></div><div class="verdict-grid"><div class="verdict-card positive-card"><small>公司品質</small><strong>良好</strong><p>測試平台具黏著，獲利與現金流大幅改善。</p></div><div class="verdict-card positive-card"><small>基本面趨勢</small><strong>強勁</strong><p>AI／HPC 與 HBM 測試推動 Q2 營收倍增。</p></div><div class="verdict-card watch-card"><small>技術位階</small><strong>多頭偏熱</strong><p>站上所有均線，但已接近布林上軌。</p></div><div class="verdict-card watch-card"><small>主要提醒</small><strong>估值與集中</strong><p>高倍數、AI 專案波動與機器人虧損需追蹤。</p></div></div><blockquote>泰瑞達正受惠 AI 晶片與記憶體測試內容大幅提升，核心半導體測試事業品質良好；但現價已跑在部分分析師平均目標價之前，客戶應同時理解成長動能與估值容錯空間下降。</blockquote></section>
+
+        <section class="sources-section" aria-labelledby="sources-heading"><div class="section-heading"><div><span>07</span><h3 id="sources-heading">資料來源與信心度</h3></div><p>點擊可開啟原始頁面</p></div><ol class="source-list">
+          <li><a href="https://investors.teradyne.com/news-events/press-releases/detail/445/teradyne-reports-second-quarter-2026-results" target="_blank" rel="noreferrer"><strong>Teradyne Investor Relations</strong><span>Q2 2026 財報、現金流、分部營收與 Q3 指引</span></a><em>高</em></li>
+          <li><a href="https://investors.teradyne.com/sec-filings/all-sec-filings/content/0001193125-26-059002/ter-20251231.htm" target="_blank" rel="noreferrer"><strong>Teradyne Form 10-K</strong><span>公司業務、風險與 FY2025 分部資料</span></a><em>高</em></li>
+          <li><a href="https://indexes.nasdaq.com/Index/Weighting/SOX" target="_blank" rel="noreferrer"><strong>Nasdaq PHLX SOX</strong><span>費城半導體指數成分</span></a><em>高</em></li>
+          <li><a href="https://ir.nasdaq.com/node/110541/pdf" target="_blank" rel="noreferrer"><strong>Nasdaq-100 公告</strong><span>TER 於 2026/06/22 納入指數</span></a><em>高</em></li>
+          <li><a href="https://chartexchange.com/symbol/nasdaq-ter/historical/" target="_blank" rel="noreferrer"><strong>ChartExchange</strong><span>2026/08/14 收盤與歷史 OHLCV；本工具重算技術指標</span></a><em>中</em></li>
+          <li><a href="https://www.marketbeat.com/stocks/NASDAQ/TER/forecast/" target="_blank" rel="noreferrer"><strong>MarketBeat</strong><span>分析師評等、平均目標價與機構樣本</span></a><em>中</em></li>
+          <li><a href="https://stockanalysis.com/stocks/ter/forecast/" target="_blank" rel="noreferrer"><strong>StockAnalysis／S&amp;P Global</strong><span>FY2026–2027 EPS 與營收共識</span></a><em>中</em></li>
+        </ol></section>
+        <footer class="report-disclaimer">本資料僅供客戶理解公司與研究溝通使用，不構成投資建議、招攬或報酬保證。第三方行情與分析師資料會隨時間更新，正式提供客戶前應重新整理並核對日期。</footer>
+      </article>
+
+      <section class="visual-panel" id="panel-visual" role="tabpanel" aria-labelledby="tab-visual" hidden><div class="visual-intro"><div><span>CLIENT SNAPSHOT</span><h2>一張圖看懂 TER</h2><p>正式輸出 1440 × 2400 px；呈現沿革、營運模式、分部獲利、產業鏈、財務與 C 型技術訊號。</p></div><button class="primary-action visual-download" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下載 PNG</button></div><div class="poster-frame"><canvas id="stock-poster" width="1440" height="2400" aria-label="TER 單一個股圖示摘要預覽"></canvas></div><p class="poster-note">圖片中的文字與數字由程式排版，不使用生成式圖片寫字；可避免錯字、變形及字體過小。</p></section>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./recent-reports.js?v=20260815-cache2"></script>
+  <script src="./ter.js?v=20260815-cache1"></script>
+</body>
+</html>

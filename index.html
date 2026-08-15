@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>標的透視｜單一美股研究工具</title>
+  <meta name="description" content="把美股基本面、技術位階與分析師預期整理成客戶容易理解的文字報告與圖示摘要。" />
+  <link rel="stylesheet" href="./styles.css?v=20260815-cache" />
+</head>
+<body data-ticker="NVDA">
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3M10 10h4v4h-4z"/></symbol>
+    <symbol id="icon-platform" viewBox="0 0 24 24"><path d="m12 3 8 4-8 4-8-4 8-4Zm-8 8 8 4 8-4M4 15l8 4 8-4"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-5 3 2-14"/></symbol>
+    <symbol id="icon-factory" viewBox="0 0 24 24"><path d="M3 21V7h5v5l5-3v3l5-3v12H3Zm4-4h2m3 0h2m3 0h2M5 7V3h3v4"/></symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M17.5 19H7a5 5 0 0 1-.8-9.94A6.5 6.5 0 0 1 18.7 11 4 4 0 0 1 17.5 19Z"/><path d="M8 15h8"/></symbol>
+    <symbol id="icon-cashflow" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><path d="M9 8.5v7m2-5.5c-.5-1-4-.9-4 .6 0 2 4 1 4 3 0 1.5-3.5 1.6-4 .4m8-7h5v5m0-5-6 6"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.5-3.1 7.4-8 9-4.9-1.6-8-4.5-8-9V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+    <symbol id="icon-inventory" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Zm0 0v10l8 4 8-4V7M12 11v10"/></symbol>
+    <symbol id="icon-network-risk" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="m8 8.5 2.7 6m5.3-6-2.7 6M8.5 7h7"/><path d="M19.5 15.5v4m0 2v.1"/></symbol>
+  </svg>
+  <a class="skip-link" href="#report">跳至研究報告</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="標的透視首頁">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M6 23V10m0 13h20M10 19l4-5 4 3 7-9"/><circle cx="25" cy="8" r="2"/></svg>
+      </span>
+      <span><strong>標的透視</strong><small>EQUITY BRIEF</small></span>
+    </a>
+    <div class="topbar-note"><span class="status-dot"></span>本機研究工具 · 未連接 Alpha Dashboard</div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">CLIENT-READY RESEARCH</p>
+        <h1 id="page-title">一個代號，整理成客戶看得懂的研究簡報</h1>
+        <p>先判斷公司品質，再用一致格式說清楚基本面、技術位階與市場預期。目前可切換 NVDA 與 TER 兩份完整範例。</p>
+      </div>
+      <form class="ticker-form" id="ticker-form" novalidate>
+        <label for="ticker">輸入美股代號</label>
+        <div class="ticker-input-row">
+          <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></span>
+          <input id="ticker" name="ticker" value="NVDA" maxlength="10" autocomplete="off" spellcheck="false" aria-describedby="ticker-help" />
+          <button type="submit">產出報告</button>
+        </div>
+        <p id="ticker-help">目前已完成：NVDA、TER。輸入代號即可切換完整報告。</p>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <section class="recent-cache" aria-labelledby="recent-cache-heading">
+          <div class="recent-cache-heading">
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span><strong id="recent-cache-heading">最近查詢</strong><small id="cache-storage-status">保存在這台裝置</small></span></div>
+            <span class="cache-capacity" id="recent-cache-count" aria-label="已使用暫存位置">0 / 5</span>
+            <button class="cache-clear" id="clear-cache" type="button" hidden>清除全部</button>
+          </div>
+          <div class="recent-cache-list" id="recent-cache-list" aria-live="polite"></div>
+        </section>
+      </form>
+    </section>
+
+    <section class="report-shell" id="report" aria-labelledby="report-title">
+      <div class="report-toolbar">
+        <div class="view-tabs" role="tablist" aria-label="報告版本">
+          <button id="tab-text" type="button" role="tab" aria-selected="true" aria-controls="panel-text" data-view="text">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></svg>
+            詳盡文字版
+          </button>
+          <button id="tab-visual" type="button" role="tab" aria-selected="false" aria-controls="panel-visual" data-view="visual" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>
+            一頁圖示版
+          </button>
+        </div>
+        <div class="toolbar-actions">
+          <button class="secondary-action" id="copy-report" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v12H8zM5 16H4V4h11v1"/></svg>
+            <span>複製文字</span>
+          </button>
+          <button class="primary-action" id="export-png" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+            <span>下載圖示 PNG</span>
+          </button>
+        </div>
+      </div>
+
+      <article class="text-report" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+        <header class="report-cover">
+          <div>
+            <p class="report-kicker">US EQUITY RESEARCH · VERIFIED SAMPLE</p>
+            <div class="company-line"><span class="ticker-badge">NVDA</span><span>NASDAQ</span><span>資訊科技 · 半導體</span></div>
+            <h2 id="report-title">輝達 NVIDIA Corporation</h2>
+            <p class="report-summary">AI 加速運算平台的產業領導者。獲利能力與現金流非常強勁，成長能見度高；主要需要留意高估值、出口管制與供應鏈集中風險。</p>
+          </div>
+          <div class="quality-score" aria-label="公司品質 92 分，優良">
+            <span>公司品質</span><strong>92</strong><small>優良</small>
+          </div>
+        </header>
+
+        <div class="asof-banner">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0"/></svg>
+          <p><strong>日期分開標示，避免時間錯置</strong>行情：2026/08/12 · 財報：FY2027 Q1（截至 2026/04/26）· 技術：2026/07/28 · 分析師共識：2026/07/27 附近</p>
+        </div>
+        <div class="score-method" aria-label="公司品質評分構成">
+          <span><b>獲利能力</b> 25 / 25</span><span><b>成長趨勢</b> 25 / 25</span><span><b>財務健康</b> 18 / 20</span><span><b>護城河</b> 19 / 20</span><span><b>估值合理性</b> 5 / 10</span>
+          <em>合計 92 / 100 · 本工具研究摘要分數，不是外部評等或買賣建議</em>
+        </div>
+
+        <section class="snapshot-section" aria-labelledby="snapshot-heading">
+          <div class="section-heading"><div><span>01</span><h3 id="snapshot-heading">公司與市場快照</h3></div><p>USD · 最近完整正常交易時段</p></div>
+          <div class="price-strip">
+            <div class="main-price"><small>收盤價</small><strong>$224.09</strong><span class="positive">+3.03%</span></div>
+            <div><small>市值</small><strong>$5.42T</strong></div>
+            <div><small>EPS · TTM</small><strong>$6.53</strong></div>
+            <div><small>P/E · TTM</small><strong>34.32×</strong></div>
+            <div><small>P/B</small><strong>27.74×</strong></div>
+            <div><small>P/S · TTM</small><strong>21.39×</strong></div>
+          </div>
+          <div class="detail-grid">
+            <div><small>Forward P/E</small><strong>約 24.9×</strong><em>以 FY 預估 EPS $9.00 推算</em></div>
+            <div><small>估算平均月成交量</small><strong>約 27.8 億股</strong><em>3 個月日均量 × 21 交易日</em></div>
+            <div><small>52 週區間</small><strong>$164.07 — $236.54</strong><em>現價位於區間約 83%</em></div>
+            <div><small>下次預定財報</small><strong>2026/08/26</strong><em>日期可能調整，發布前複核</em></div>
+          </div>
+        </section>
+
+        <section class="index-section" aria-labelledby="index-heading">
+          <div class="section-heading"><div><span>02</span><h3 id="index-heading">主要指數成分</h3></div><p>查核日期依各指數來源</p></div>
+          <div class="index-list" aria-label="主要指數納入狀態">
+            <div class="index-item included"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>DJIA</strong> 道瓊工業平均</span></div>
+            <div class="index-item included"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>S&amp;P 500</strong> 標普 500</span></div>
+            <div class="index-item included"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>NASDAQ</strong> 綜合指數</span></div>
+            <div class="index-item included"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>NDX</strong> Nasdaq-100</span></div>
+            <div class="index-item included"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>SOX</strong> 費城半導體</span></div>
+            <div class="index-item included"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>RUI</strong> Russell 1000</span></div>
+            <div class="index-item excluded"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg><span><strong>RUT</strong> Russell 2000 <em>未納入</em></span></div>
+            <div class="index-item excluded"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg><span><strong>S&amp;P 400／600</strong> 中小型股 <em>未納入</em></span></div>
+          </div>
+          <p class="method-note">Nasdaq Composite 為交易所涵蓋型指數；Nasdaq-100 為大型非金融公司精選指數，兩者分開列示。</p>
+        </section>
+
+        <section class="fundamental-section" aria-labelledby="fundamental-heading">
+          <div class="section-heading"><div><span>03</span><h3 id="fundamental-heading">基本面分析</h3></div><p>最新公司公告與 SEC 文件</p></div>
+          <div class="fundamental-lead">
+            <div><small>基本面趨勢</small><strong>強勁成長</strong><p>資料中心需求是核心引擎，平台、生態系與供應能力共同構成護城河。</p></div>
+            <div class="revenue-mix" aria-label="第一季營收組成，資料中心 92.1%，其他 7.9%">
+              <span style="--share:92.1%"></span>
+              <div><strong>92.1%</strong><small>資料中心營收占比</small></div>
+            </div>
+          </div>
+          <div class="financial-grid">
+            <div><small>Q1 FY27 營收</small><strong>$81.6B</strong><span class="positive">年增 85%</span></div>
+            <div><small>資料中心營收</small><strong>$75.2B</strong><span class="positive">年增 92%</span></div>
+            <div><small>GAAP 毛利率</small><strong>74.9%</strong><span>季減 0.1 個百分點</span></div>
+            <div><small>GAAP 營業利益</small><strong>$53.5B</strong><span class="positive">年增 147%</span></div>
+            <div><small>GAAP 稀釋 EPS</small><strong>$2.39</strong><span class="positive">年增 214%</span></div>
+            <div><small>自由現金流</small><strong>$48.6B</strong><span>季度現金轉換強勁</span></div>
+          </div>
+          <div class="research-block">
+            <div class="subsection-title"><span>公司沿革與轉型</span><p>從圖形晶片公司，轉型為全端 AI 基礎建設平台</p></div>
+            <div class="company-timeline" aria-label="NVIDIA 公司沿革">
+              <div><time>1993</time><strong>創立</strong><p>以 3D 圖形與多媒體運算為起點。</p></div>
+              <div><time>1999</time><strong>GPU</strong><p>推出 GeForce 256，確立 GPU 類別。</p></div>
+              <div><time>2006</time><strong>CUDA</strong><p>把 GPU 平行運算開放給科學與通用運算。</p></div>
+              <div><time>2012</time><strong>現代 AI</strong><p>GPU 加速 AlexNet，成為深度學習的重要轉折。</p></div>
+              <div><time>今日</time><strong>AI Factory</strong><p>從晶片延伸至網路、整機、軟體與服務。</p></div>
+            </div>
+          </div>
+
+          <div class="research-block">
+            <div class="subsection-title"><span>營運與獲利模式</span><p>客戶買的不只是 GPU，而是一套可擴張的運算平台</p></div>
+            <div class="business-model-grid">
+              <article>
+                <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-chip"/></svg></span><div><strong>硬體與系統收入</strong><p>銷售資料中心加速器、AI 伺服器／機櫃系統、網路設備，以及遊戲與專業繪圖 GPU。資料中心目前是絕對主要營收來源。</p></div>
+              </article>
+              <article>
+                <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-platform"/></svg></span><div><strong>平台化提高單位價值</strong><p>GPU、NVLink／InfiniBand／Ethernet 網路、CPU、系統與開發工具一起銷售，讓單一晶片商機擴大為整座 AI Factory 的資本支出。</p></div>
+              </article>
+              <article>
+                <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-code"/></svg></span><div><strong>軟體生態形成黏著</strong><p>CUDA、函式庫、SDK 與企業軟體降低開發門檻並提高轉換成本。</p><small class="inline-data-note">備註：軟體營收未單獨揭露，本期不列占比。</small></div>
+              </article>
+            </div>
+            <div class="profit-mix-card">
+              <div class="profit-mix-heading">
+                <div><span>獲利結構拆解 · FY2027 Q1</span><strong>用法定營運部門判斷主要獲利來源</strong></div>
+                <em>單位：十億美元；GAAP</em>
+              </div>
+              <p class="table-swipe-hint">左右滑動查看完整獲利表 →</p>
+              <div class="profit-mix-table" role="table" aria-label="NVIDIA 部門營收與營業利益占比">
+                <div class="profit-table-head" role="row"><span role="columnheader">營運部門</span><span role="columnheader">主要產品與收入來源</span><span role="columnheader">營收／占比</span><span role="columnheader">營業利益／占比</span><span role="columnheader">部門利益率</span></div>
+                <div role="row"><strong role="cell">Compute &amp; Networking<small>核心獲利引擎</small></strong><p role="cell">資料中心加速運算、網路、AI 系統與車用平台</p><div role="cell"><b>$74.55B</b><i style="--bar:91.3%"></i><small>91.3%</small></div><div role="cell"><b>$53.34B</b><i class="profit-bar" style="--bar:94.8%"></i><small>94.8%</small></div><em role="cell">71.5%</em></div>
+                <div role="row"><strong role="cell">Graphics<small>第二獲利來源</small></strong><p role="cell">GeForce 遊戲 GPU、RTX 專業視覺化</p><div role="cell"><b>$7.07B</b><i style="--bar:8.7%"></i><small>8.7%</small></div><div role="cell"><b>$2.94B</b><i class="profit-bar" style="--bar:5.2%"></i><small>5.2%</small></div><em role="cell">41.6%</em></div>
+              </div>
+              <div class="profit-mix-reading"><span>判讀</span><p>Compute &amp; Networking 以 91.3% 營收貢獻 94.8% 部門營業利益，是目前估值與獲利的主要支柱；Graphics 規模較小，但仍維持正向獲利。</p></div>
+              <p class="compact-data-note"><strong>備註：</strong>公司未按 Data Center、Gaming、軟體等市場平台分別揭露營業利益，因此獲利占比採 SEC 可核對的法定部門口徑，不把營收占比誤當獲利占比。</p>
+            </div>
+            <div class="revenue-structure revenue-context">
+              <div><span>市場平台營收</span><strong>資料中心 $75.25B</strong><i style="--bar:92.2%"></i><small>占總營收 92.2%</small></div>
+              <div><span>市場平台營收</span><strong>Edge Computing $6.37B</strong><i style="--bar:7.8%"></i><small>占總營收 7.8%</small></div>
+            </div>
+          </div>
+
+          <div class="research-block">
+            <div class="subsection-title"><span>產業鏈位置與客戶結構</span><p>無晶圓廠模式放大資本效率，也帶來供應集中風險</p></div>
+            <div class="value-chain" aria-label="NVIDIA 產業鏈">
+              <div><span class="chain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-factory"/></svg></span><span>上游</span><strong>晶圓製造、先進封裝、HBM／零組件</strong><p>長交期產能與預付款承諾，決定交貨能力。</p></div>
+              <b aria-hidden="true">→</b>
+              <div class="value-core"><span class="chain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-platform"/></svg></span><span>NVIDIA</span><strong>架構＋晶片＋網路＋系統＋軟體</strong><p>以全端協同設計把效能與生態系整合。</p></div>
+              <b aria-hidden="true">→</b>
+              <div><span class="chain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-cloud"/></svg></span><span>下游</span><strong>雲端、AI Cloud、企業、政府、車用與遊戲</strong><p>經 OEM／ODM、系統商與雲端服務交付。</p></div>
+            </div>
+            <div class="market-position-note">
+              <strong>市場位置：AI 加速運算平台領導者</strong>
+              <p>產品組合已由單一 GPU 延伸至網路、整機與軟體生態，競爭基礎是完整平台的部署效率。</p>
+              <span>集中度提醒：Q1 FY27 三個直接客戶分別占營收 21%、17%、16%。</span>
+            </div>
+            <p class="compact-data-note"><strong>備註：</strong>精確 AI GPU 市占率因訓練／推論、晶片／整機口徑不同，本期未提供。</p>
+          </div>
+
+          <div class="research-block">
+            <div class="subsection-title"><span>財務健康度解讀</span><p>不只看成長，也檢查現金、庫存與資金效率</p></div>
+            <div class="deep-analysis-grid">
+              <article><span class="signal good" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-cashflow"/></svg></span><div><strong>獲利品質與現金流</strong><p>GAAP 營業利益率約 65.6%，自由現金流 $48.6B，約為淨利的 83%。高毛利與強現金轉換顯示核心平台具有明顯議價能力。</p></div></article>
+              <article><span class="signal good" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-shield"/></svg></span><div><strong>資產負債表</strong><p>現金與可出售債券約 $50.3B，明顯高於短長期債務合計約 $8.5B；短期償債壓力目前不高。</p></div></article>
+              <article><span class="signal watch" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-inventory"/></svg></span><div><strong>庫存與應收帳款</strong><p>庫存季增約 20.5% 至 $25.8B，應收帳款季增約 5.8% 至 $40.7B。可能反映新品備貨與營收擴張，但若需求降溫，庫存是優先追蹤項目。</p></div></article>
+              <article><span class="signal watch" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-network-risk"/></svg></span><div><strong>客戶與供應風險</strong><p>前三大直接客戶合計 54%；供應鏈亦有超過 12 個月的長交期。需求預估、出口限制或零組件短缺都可能放大季度波動。</p></div></article>
+            </div>
+          </div>
+
+          <div class="analysis-columns expanded-analysis">
+            <div>
+              <h4>未來 1–2 年核心催化劑</h4>
+              <ul><li><strong>產品週期：</strong>Blackwell 放量，並銜接 Vera Rubin 世代。</li><li><strong>資本支出：</strong>Hyperscaler、AI Cloud、企業與主權 AI 持續擴建 AI Factory。</li><li><strong>內容價值：</strong>網路、整機與軟體讓每座資料中心的可服務市場上升。</li><li><strong>新邊緣市場：</strong>機器人、車用、AI-RAN 與 PC 擴大推論需求。</li></ul>
+              <h4>護城河如何運作</h4>
+              <p>硬體架構、CUDA 開發者生態、網路互連與整機協同設計互相強化。客戶切換時要同時重寫軟體、重驗效能並重建維運流程，因此競爭已不是單看晶片規格或單價。</p>
+            </div>
+            <div>
+              <h4>競爭對手與替代方案</h4>
+              <ul><li><strong>通用加速器：</strong>AMD 等同類產品以效能、供應與開放軟體爭取份額。</li><li><strong>自研 ASIC：</strong>大型雲端業者可針對特定工作負載降低單位成本。</li><li><strong>CPU／其他架構：</strong>在部分推論或成本敏感場景仍可能更合適。</li><li><strong>NVIDIA 的回應：</strong>以年度迭代、全端系統與廣泛函式庫縮短客戶部署時間。</li></ul>
+              <h4>投資人最容易忽略的風險</h4>
+              <p>供給增加不必然等於終端需求持續；當客戶集中且建置金額巨大，任何資本支出延後、模型效率提升或監管變動，都可能使成長率和估值倍數同時收縮。</p>
+            </div>
+          </div>
+          <div class="guidance-callout"><span>管理階層指引</span><strong>Q2 FY27 營收 $91.0B ±2%</strong><p>GAAP 毛利率預期 74.9% ±0.5 個百分點；指引未假設中國資料中心運算收入。</p></div>
+          <div class="valuation-framework">
+            <div><span>估值判讀</span><strong>Forward P/E 約 24.9×</strong><p>現價已反映相當程度的高速成長；後續重點不是「會不會成長」，而是營收、毛利率與現金流能否持續高於市場已上調的門檻。</p></div>
+            <div><span>SOTP 分部基礎</span><strong>先依可核對獲利拆分，再套估值假設</strong><p>第一層以 Compute &amp; Networking／Graphics 的部門營業利益拆分獲利；正式估價時，再分別加入成長率、合理倍數與淨現金。若公司只揭露營收、不揭露分部利益，該欄位只顯示簡短備註，不以營收占比代替獲利占比。</p></div>
+          </div>
+        </section>
+
+        <section class="technical-section" aria-labelledby="technical-heading">
+          <div class="section-heading"><div><span>04</span><h3 id="technical-heading">技術線型位階</h3></div><p>三種表達方式可切換比較</p></div>
+          <div class="technical-view-tabs" role="tablist" aria-label="技術線型呈現方式">
+            <button type="button" id="tech-tab-dashboard" role="tab" aria-selected="true" aria-controls="tech-dashboard" data-tech-view="dashboard"><span>A</span>儀表摘要<small>最快看懂</small></button>
+            <button type="button" id="tech-tab-map" role="tab" aria-selected="false" aria-controls="tech-map" data-tech-view="map" tabindex="-1"><span>B</span>價格座標<small>看支撐壓力</small></button>
+            <button type="button" id="tech-tab-matrix" role="tab" aria-selected="false" aria-controls="tech-matrix" data-tech-view="matrix" tabindex="-1"><span>C</span>訊號矩陣<small>正式輸出採用</small></button>
+          </div>
+
+          <div id="tech-dashboard" class="technical-view" role="tabpanel" aria-labelledby="tech-tab-dashboard">
+            <div class="technical-layout">
+              <div class="ma-ladder">
+                <div class="price-marker"><span>當日參考價</span><strong>$206.84</strong></div>
+                <div class="ma-row"><span>MA 50</span><div><i style="--level:79%"></i></div><strong>$208.53</strong><em class="negative">價下</em></div>
+                <div class="ma-row"><span>MA 20</span><div><i style="--level:65%"></i></div><strong>$203.53</strong><em class="positive">價上</em></div>
+                <div class="ma-row"><span>MA 100</span><div><i style="--level:49%"></i></div><strong>$199.74</strong><em class="positive">價上</em></div>
+                <div class="ma-row"><span>MA 200</span><div><i style="--level:24%"></i></div><strong>$192.77</strong><em class="positive">價上</em></div>
+              </div>
+              <div class="indicator-cards">
+                <div class="rsi-card"><div><small>RSI (14)</small><strong>51.09</strong><span>中性</span></div><div class="rsi-track"><i style="left:51.09%"></i></div><footer><span>超賣 30</span><span>超買 70</span></footer></div>
+                <div class="bollinger-card"><small>布林通道 (20,2)</small><strong>$190 — $215</strong><div class="band-track"><i style="left:67.4%"></i></div><p>價格位於中上段，尚未觸及上軌。</p></div>
+              </div>
+            </div>
+            <p class="technical-interpretation"><strong>一句話：</strong>長線結構仍偏多，短線卡在 MA50 下方；RSI 未過熱，布林位置接近上半區，較像整理等待突破，而不是明確超買。</p>
+          </div>
+
+          <div id="tech-map" class="technical-view" role="tabpanel" aria-labelledby="tech-tab-map" hidden>
+            <div class="price-map" aria-label="190 到 215 美元的技術價格座標">
+              <div class="price-axis"><span>$190</span><span>$195</span><span>$200</span><span>$205</span><span>$210</span><span>$215</span></div>
+              <div class="price-line">
+                <i class="map-point low" style="--x:0%"><b>布林下軌</b><em>$190.00</em></i>
+                <i class="map-point support" style="--x:11.1%"><b>MA200</b><em>$192.77</em></i>
+                <i class="map-point support" style="--x:39%"><b>MA100</b><em>$199.74</em></i>
+                <i class="map-point support" style="--x:54.1%"><b>MA20</b><em>$203.53</em></i>
+                <i class="map-point current" style="--x:67.4%"><b>參考價</b><em>$206.84</em></i>
+                <i class="map-point resistance" style="--x:74.1%"><b>MA50</b><em>$208.53</em></i>
+                <i class="map-point high" style="--x:100%"><b>布林上軌</b><em>$215.00</em></i>
+              </div>
+              <div class="map-zones"><span>長線支撐帶</span><span>短線整理帶</span><span>壓力／偏熱區</span></div>
+            </div>
+            <div class="map-reading"><div><strong>最近支撐</strong><span>MA20 · $203.53</span></div><div><strong>最近壓力</strong><span>MA50 · $208.53</span></div><div><strong>波段防守</strong><span>MA100 · $199.74</span></div></div>
+            <p class="technical-interpretation"><strong>一句話：</strong>這個版本最適合客戶快速理解「現在離支撐與壓力多遠」，但不單獨用來判斷趨勢強弱。</p>
+          </div>
+
+          <div id="tech-matrix" class="technical-view" role="tabpanel" aria-labelledby="tech-tab-matrix" hidden>
+            <div class="signal-matrix" role="table" aria-label="技術訊號矩陣">
+              <div class="matrix-head" role="row"><span role="columnheader">觀察面向</span><span role="columnheader">數值關係</span><span role="columnheader">訊號</span><span role="columnheader">解讀</span></div>
+              <div role="row"><strong role="cell">短線趨勢</strong><span role="cell">價 &gt; MA20、價 &lt; MA50</span><em class="matrix-neutral" role="cell">整理</em><p role="cell">短線多空拉鋸，等待站回 MA50 或跌破 MA20。</p></div>
+              <div role="row"><strong role="cell">中期趨勢</strong><span role="cell">價 &gt; MA100</span><em class="matrix-good" role="cell">偏多</em><p role="cell">中期成本線仍提供支撐。</p></div>
+              <div role="row"><strong role="cell">長期趨勢</strong><span role="cell">價 &gt; MA200</span><em class="matrix-good" role="cell">偏多</em><p role="cell">長期上升結構尚未破壞。</p></div>
+              <div role="row"><strong role="cell">動能</strong><span role="cell">RSI 51.09</span><em class="matrix-neutral" role="cell">中性</em><p role="cell">買賣力量平衡，沒有過熱或超賣。</p></div>
+              <div role="row"><strong role="cell">波動位置</strong><span role="cell">布林中上段</span><em class="matrix-watch" role="cell">留意</em><p role="cell">接近上半區但未碰上軌，仍需價格確認。</p></div>
+            </div>
+            <p class="technical-interpretation"><strong>一句話：</strong>這個版本資訊最完整，適合詳盡文字報告；代價是客戶需要逐列閱讀。</p>
+          </div>
+          <p class="confidence-note"><strong>輸出規則：</strong>操作畫面保留 A／B／C 三種檢視；複製文字與一頁圖示固定採用 C「訊號矩陣」。技術值日期早於行情日，正式自動化版會以同一收盤日重新計算。</p>
+        </section>
+
+        <section class="analyst-section" aria-labelledby="analyst-heading">
+          <div class="section-heading"><div><span>05</span><h3 id="analyst-heading">分析師預期</h3></div><p>近 3 個月公開彙整 · 約 2026/07/27</p></div>
+          <div class="consensus-layout">
+            <div class="rating-distribution">
+              <div class="consensus-title"><span>評等共識</span><strong>Strong Buy</strong><small>37 位分析師</small></div>
+              <div class="rating-bar" aria-label="買進 36，持有 1，賣出 0"><span style="width:97.3%"></span><i style="width:2.7%"></i></div>
+              <div class="rating-labels"><span><b>36</b> 買進</span><span><b>1</b> 持有</span><span><b>0</b> 賣出</span></div>
+            </div>
+            <div class="target-range">
+              <small>12 個月目標價區間</small>
+              <div class="target-track"><i class="target-low" style="left:13.6%"></i><i class="target-current" style="left:0%"></i><i class="target-average" style="left:33.4%"></i><i class="target-high" style="left:100%"></i></div>
+              <div class="target-labels"><span>參考價 $206.84</span><span>平均 $309.94</span><span>高 $500</span></div>
+              <p>分析師目標價最低 $250；平均目標價較 7/24 參考收盤 $206.84 高約 49.8%。不同資料商樣本與更新時間可能不同。</p>
+            </div>
+          </div>
+          <div class="estimate-grid">
+            <div><small>下季 EPS 共識</small><strong>$2.13</strong><span>ChartMill · 2026/08 前後</span></div>
+            <div><small>下季營收共識</small><strong>$93.59B</strong><span>高於公司指引中點</span></div>
+            <div><small>FY EPS 預估</small><strong>$9.00</strong><span>TipRanks 公開彙整</span></div>
+            <div><small>FY 營收預估</small><strong>$393.42B</strong><span>TipRanks 公開彙整</span></div>
+          </div>
+          <div class="institution-table" role="table" aria-label="近期機構目標價">
+            <div role="row" class="table-head"><span role="columnheader">機構</span><span role="columnheader">動作</span><span role="columnheader">目標價</span><span role="columnheader">日期</span></div>
+            <div role="row"><strong role="cell">RBC Capital</strong><span role="cell">維持 Buy</span><span role="cell"><del>$270</del> <b>$300</b> <em class="positive">+11.1%</em></span><time role="cell">2026/06/03</time></div>
+            <div role="row"><strong role="cell">Bernstein</strong><span role="cell">重申 Buy</span><span role="cell"><b>$315</b></span><time role="cell">2026/07/27</time></div>
+            <div role="row"><strong role="cell">TD Cowen</strong><span role="cell">重申 Buy</span><span role="cell"><b>$275</b></span><time role="cell">2026/07/08</time></div>
+          </div>
+          <p class="compact-data-note"><strong>備註：</strong>目標價共識移動值目前無一致可核對資料，故本期未提供。</p>
+        </section>
+
+        <section class="verdict-section" aria-labelledby="verdict-heading">
+          <div class="section-heading"><div><span>06</span><h3 id="verdict-heading">給客戶的一頁結論</h3></div><p>研究摘要，不是買賣指令</p></div>
+          <div class="verdict-grid">
+            <div class="verdict-card positive-card"><small>公司品質</small><strong>優良</strong><p>高成長、高毛利、高現金流，平台護城河清楚。</p></div>
+            <div class="verdict-card positive-card"><small>基本面趨勢</small><strong>改善</strong><p>資料中心維持高速成長，下一季指引續創高。</p></div>
+            <div class="verdict-card neutral-card"><small>技術位階</small><strong>中性偏強</strong><p>中長期均線之上，短線接近壓力區。</p></div>
+            <div class="verdict-card watch-card"><small>主要提醒</small><strong>估值與事件</strong><p>高預期、出口管制及財報日可能放大波動。</p></div>
+          </div>
+          <blockquote>輝達是基本面品質優良、成長動能清楚的 AI 基礎建設龍頭；但客戶仍應理解，高品質不代表任何價格都便宜，財報與政策事件是近期最重要的風險節點。</blockquote>
+        </section>
+
+        <section class="sources-section" aria-labelledby="sources-heading">
+          <div class="section-heading"><div><span>07</span><h3 id="sources-heading">資料來源與信心度</h3></div><p>點擊可開啟原始頁面</p></div>
+          <ol class="source-list">
+            <li><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/default.aspx" target="_blank" rel="noreferrer"><strong>NVIDIA Investor Relations</strong><span>Q1 FY2027 財報、現金流與 Q2 指引</span></a><em>高</em></li>
+            <li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/0001045810-26-000052-index.htm" target="_blank" rel="noreferrer"><strong>SEC Form 10-Q</strong><span>法定財務揭露與風險</span></a><em>高</em></li>
+            <li><a href="https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/" target="_blank" rel="noreferrer"><strong>NVIDIA 官方沿革</strong><span>1993 創立、GPU、CUDA 與 AI 發展里程碑</span></a><em>高</em></li>
+            <li><a href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/" target="_blank" rel="noreferrer"><strong>S&amp;P Dow Jones Indices</strong><span>S&amp;P 500 成分與 DJIA 納入公告</span></a><em>高</em></li>
+            <li><a href="https://www.nasdaq.com/docs/2026/05/04/NDX.pdf" target="_blank" rel="noreferrer"><strong>Nasdaq</strong><span>Nasdaq-100 成分；SOX 官方指數資料</span></a><em>高</em></li>
+            <li><a href="https://finguider.cc/stock?ticker=NVDA" target="_blank" rel="noreferrer"><strong>FinGuider</strong><span>2026/08/12 行情與估值快照</span></a><em>中</em></li>
+            <li><a href="https://www.tipranks.com/stocks/nvda/forecast" target="_blank" rel="noreferrer"><strong>TipRanks</strong><span>分析師共識、估值與技術指標彙整</span></a><em>中</em></li>
+          </ol>
+        </section>
+
+        <footer class="report-disclaimer">本資料僅供客戶理解公司與研究溝通使用，不構成投資建議、招攬或報酬保證。第三方市場與分析師資料會隨時間更新，正式提供客戶前應重新整理並核對資料日期。</footer>
+      </article>
+
+      <section class="visual-panel" id="panel-visual" role="tabpanel" aria-labelledby="tab-visual" hidden>
+        <div class="visual-intro"><div><span>CLIENT SNAPSHOT</span><h2>一張圖看懂 NVDA</h2><p>正式輸出 1440 × 2400 px；營運模式搭配營收與獲利占比，技術面固定採 C 訊號矩陣。</p></div><button class="primary-action visual-download" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下載 PNG</button></div>
+        <div class="poster-frame"><canvas id="stock-poster" width="1440" height="2400" aria-label="NVDA 單一個股圖示摘要預覽"></canvas></div>
+        <p class="poster-note">圖片中的文字與數字由程式排版，不使用生成式圖片寫字；可避免錯字、變形及字體過小。</p>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./recent-reports.js?v=20260815-cache2"></script>
+  <script src="./app.js?v=20260815-cache1"></script>
+</body>
+</html>
